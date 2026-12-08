@@ -4,310 +4,374 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Veloso | Análise de Dados e BI</title>
-<meta name="description" content="Portfólio de Gabriel Veloso, analista de dados e BI em Brasília. Painéis, relatórios, automação de coleta de dados e análises em Python e SQL.">
+<meta name="description" content="Portfólio de Gabriel Veloso, analista de dados e BI em Brasília. Painéis, automação de coleta e a plataforma de inteligência de uma agência digital.">
 <meta property="og:title" content="Gabriel Veloso | Análise de Dados e BI">
-<meta property="og:description" content="Painéis, relatórios e automação de dados.">
+<meta property="og:description" content="Painéis, automações e a plataforma de dados de uma agência digital.">
 <meta property="og:image" content="https://gabrielvelosomatutino.github.io/painel-redes-sociais.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231C1B19'/><text x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23F4F1EA' text-anchor='middle'>GV</text></svg>">
+<meta name="theme-color" content="#0D0F0E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D0F0E'/><path d='M10 44 L22 34 L32 38 L44 20 L54 24' fill='none' stroke='%23B6F24A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F4F1EA; --card:#FBFAF6; --ink:#1C1B19; --muted:#6B675F; --line:#DDD7CB;
-    --green:#1E5B4F; --terra:#C8553D; --blue:#3B5B8C; --ochre:#D9A441;
+    --bg:#0D0F0E; --surface:#151816; --line:#2A2E2B; --text:#EDEDE6; --muted:#9BA39C; --lime:#B6F24A; --lime-dim:#B6F24A33;
+    --display:"Bricolage Grotesque", "Arial Narrow", sans-serif;
+    --body:Geist, system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
-  .serif{font-family:Fraunces,Georgia,serif}
+  ::selection{background:var(--lime);color:var(--bg)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1160px;margin:0 auto;padding-left:32px;padding-right:32px}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
-  nav.scrolled{border-color:var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-  .logo{font-family:Fraunces,serif;font-weight:600;font-size:18px;text-decoration:none}
-  nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:600}
-  nav ul a{text-decoration:none;color:var(--muted)}
-  nav ul a:hover{color:var(--ink)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .nav .me{font-family:var(--display);font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+  .nav ul a{text-decoration:none;color:var(--muted)}
+  .nav ul a:hover{color:var(--text)}
 
   /* hero */
-  .hero{padding:90px 0 70px;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
-  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-  .hero h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 22px}
-  .hero h1 em{font-style:italic;color:var(--terra)}
-  .hero p{font-size:18px;color:#3F3C37;max-width:560px}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.solid{background:var(--ink);color:var(--paper)}
-  .btn svg{width:16px;height:16px}
-  .card-id{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-  .card-id .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
-  .card-id .row:last-child{border:0}
-  .card-id .k{color:var(--muted)}
-  .card-id .v{font-weight:600;text-align:right}
-  .bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin-bottom:16px}
-  .bars span{flex:1;border-radius:4px 4px 0 0;background:var(--green);opacity:.85;animation:grow 1s ease-out both}
-  .bars span:nth-child(3n+2){background:var(--terra)}
-  .bars span:nth-child(3n){background:var(--ochre)}
-  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .bars span{transform-origin:bottom}
+  .hero{padding-top:72px}
+  .hero h1{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:clamp(46px,8.2vw,112px);line-height:.95;letter-spacing:-.03em;max-width:13ch}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:36px;flex-wrap:wrap}
+  .hero-foot p{max-width:46ch;color:var(--muted);font-size:18px}
+  .hero-foot p strong{color:var(--text);font-weight:500}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn:hover{border-color:var(--muted)}
+  .btn.go{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+  .btn.go:hover{filter:brightness(1.08)}
+  .btn svg{width:17px;height:17px}
 
-  section.wrap{padding-top:80px;padding-bottom:20px}
-  #contato.wrap{padding-bottom:40px}
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
-  .sec-head h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.1;letter-spacing:-.01em}
-  .sec-head p{color:var(--muted);max-width:420px;font-size:15px}
+  /* trace */
+  .trace{margin-top:64px;position:relative}
+  .trace svg{display:block;width:100%;height:auto;overflow:visible}
+  .trace .grid line{stroke:var(--line);stroke-width:1}
+  .trace .path{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.2s cubic-bezier(.6,.1,.2,1) .2s forwards}
+  .trace .area{fill:url(#fade);opacity:0;animation:show .8s ease 1.9s forwards}
+  .trace .pt circle{fill:var(--bg);stroke:var(--lime);stroke-width:3}
+  .trace .pt{opacity:0;animation:show .4s ease forwards}
+  .trace .pt text{fill:var(--text);font-family:var(--body);font-size:15px;font-weight:500}
+  .trace .pt text.s{fill:var(--muted);font-size:13px;font-weight:400}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes show{to{opacity:1}}
 
-  /* serviços */
-  .servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .serv{padding:26px;border-top:3px solid var(--ink);background:var(--card);border-radius:0 0 14px 14px}
-  .serv .n{font-family:Fraunces,serif;font-size:14px;color:var(--muted)}
-  .serv h3{font-size:19px;margin:10px 0 8px}
-  .serv p{font-size:14.5px;color:#4A4740}
-  .serv .tools{margin-top:16px;font-size:12.5px;font-weight:600;color:var(--green)}
+  /* sections */
+  .sec{padding-top:140px}
+  .sec-title{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.02em}
+  .sec-intro{color:var(--muted);max-width:56ch;margin-top:14px}
 
-  /* case destaque */
-  .feature{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--ink);color:var(--paper);border-radius:22px;overflow:hidden}
-  .feature .shot{background:#2A2926;padding:34px 0 0 34px;display:flex;min-height:360px}
-  .feature .shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;border-radius:10px 0 0 0;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-  .feature .txt{padding:36px}
-  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(217,164,65,.18);color:var(--ochre)}
-  .feature h3{font-family:Fraunces,serif;font-weight:500;font-size:30px;line-height:1.15;margin:14px 0 18px}
-  .psr{display:grid;gap:14px;font-size:14.5px}
-  .psr b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#A9A396;margin-bottom:2px}
-  .psr p{color:#E4DFD3}
-  .feature .actions .btn{border-color:var(--paper)}
-  .feature .actions .btn.solid{background:var(--paper);color:var(--ink)}
+  /* hub */
+  .hub{margin-top:56px;border:1px solid var(--line);border-radius:28px;background:var(--surface);overflow:hidden}
+  .hub-head{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:48px 48px 40px}
+  .hub-head h3{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:clamp(40px,5.4vw,72px);line-height:.95;letter-spacing:-.03em}
+  .hub-head .tag{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--lime);border:1px solid var(--lime-dim);padding:4px 12px;border-radius:999px}
+  .hub-head .lead{margin-top:18px;font-size:19px;color:var(--text);max-width:30ch;line-height:1.45}
+  .hub-head .prob h4,.hub-body h4{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:8px}
+  .hub-head .prob p{color:#CFD4CD}
+  .hub-head .prob p + h4{margin-top:22px}
 
-  /* cases */
-  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-  .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
-  .case .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .case .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff}
-  .case .ico svg{width:20px;height:20px}
-  .case .fonte{font-size:12px;font-weight:600;color:var(--muted)}
-  .case h3{font-size:18px;line-height:1.3;margin-bottom:10px}
-  .case p{font-size:14px;color:#4A4740;flex:1}
-  .case .stack{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
-  .case .stack span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:#ECE7DC}
-  .case .links{display:flex;gap:16px;font-size:14px;font-weight:700}
-  .case .links a{text-decoration:none;border-bottom:2px solid var(--ochre)}
-  .case .links a:hover{border-color:var(--ink)}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+  .stage{padding:26px 22px 28px;position:relative}
+  .stage + .stage{border-left:1px solid var(--line)}
+  .stage + .stage::before{content:"";position:absolute;left:-7px;top:34px;width:12px;height:12px;background:var(--bg);border-top:2px solid var(--lime);border-right:2px solid var(--lime);transform:rotate(45deg)}
+  .stage h5{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:14px;letter-spacing:-.01em}
+  .stage ul{list-style:none;display:grid;gap:8px}
+  .stage li{font-size:14px;line-height:1.4;padding:9px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:#D7DBD4}
+  .stage li b{display:block;font-weight:600;color:var(--text)}
+  .stage li.hot{border-color:var(--lime-dim);background:#1B2214}
+  .stage li span{color:var(--muted);font-size:13px}
 
-  /* outros */
-  .outros{margin-top:40px;border-top:1px solid var(--line)}
-  .outros a{display:grid;grid-template-columns:1fr 1.4fr auto;gap:24px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s}
-  .outros a:hover{background:var(--card)}
-  .outros .t{font-weight:700}
-  .outros .d{font-size:14px;color:var(--muted)}
-  .outros .s{font-size:12px;font-weight:600;color:var(--green);white-space:nowrap}
+  .hub-body{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:40px 48px 48px}
+  .hub-body ul.did{list-style:none;display:grid;gap:12px}
+  .hub-body ul.did li{padding-left:22px;position:relative;color:#CFD4CD}
+  .hub-body ul.did li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--lime)}
+  .hub-body .role p{color:#CFD4CD}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .stack span{font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:#D7DBD4}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+  /* social case */
+  .feature{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;margin-top:28px;padding:40px 0;border-bottom:1px solid var(--line)}
+  .feature figure{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .feature img{display:block;width:100%;height:auto}
+  .feature h3,.row h3{font-family:var(--display);font-weight:700;font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.02em}
+  .feature .k{font-size:14px;color:var(--lime);margin-bottom:12px}
+  .feature p{color:#CFD4CD;margin-top:14px}
+  .feature .btns{margin-top:26px}
+
+  /* rows */
+  .row{display:grid;grid-template-columns:1fr 1.25fr auto;gap:40px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line)}
+  .row h3{font-size:26px}
+  .row .k{font-size:14px;color:var(--muted);margin-top:8px}
+  .row p{color:#CFD4CD}
+  .row .links{display:flex;flex-direction:column;gap:8px;align-items:flex-end;white-space:nowrap}
+  .lnk{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid var(--lime);padding-bottom:1px}
+  .lnk:hover{color:var(--lime)}
+
+  .more{margin-top:48px}
+  .more h4{font-family:var(--display);font-weight:600;font-size:22px;margin-bottom:12px}
+  .more ul{list-style:none;columns:2;column-gap:48px}
+  .more li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}
+  .more a{text-decoration:none;display:block}
+  .more a b{font-weight:600}
+  .more a:hover b{color:var(--lime)}
+  .more a span{display:block;font-size:14.5px;color:var(--muted)}
 
   /* sobre */
-  .sobre{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-  .sobre p{margin-bottom:16px;color:#3F3C37}
-  .timeline{list-style:none;border-left:2px solid var(--line);padding-left:22px}
-  .timeline li{position:relative;padding-bottom:22px}
-  .timeline li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--green)}
-  .timeline .q{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .timeline .t{font-weight:700}
-  .ferr{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-  .ferr span{font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:72px;margin-top:40px}
+  .about p{color:#CFD4CD;margin-bottom:18px;max-width:58ch}
+  .about h4{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:14px}
+  .tl{list-style:none;border-left:1px solid var(--line);margin-left:6px}
+  .tl li{position:relative;padding:0 0 26px 24px}
+  .tl li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+  .tl li:first-child::before{border-color:var(--lime);background:var(--lime)}
+  .tl .w{font-size:14px;color:var(--muted)}
+  .tl .t{font-weight:600}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .tools span{font-size:14px;padding:6px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
 
   /* contato */
-  .contato{background:var(--green);color:var(--paper);border-radius:22px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-  .contato h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.1}
-  .contato p{color:#CFE0DA;margin-top:12px}
-  .contato .lista{display:grid;gap:10px}
-  .contato .lista a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid rgba(244,241,234,.3);border-radius:12px;text-decoration:none;font-weight:600}
-  .contato .lista a:hover{background:rgba(244,241,234,.08)}
-  footer{padding:30px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+  .contact{padding:140px 0 60px}
+  .contact h2{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:clamp(40px,7vw,96px);line-height:.95;letter-spacing:-.03em;max-width:14ch}
+  .mail{display:inline-block;margin-top:34px;font-family:var(--display);font-weight:600;font-size:clamp(22px,3.4vw,40px);text-decoration:none;color:var(--lime);border-bottom:2px solid var(--lime-dim)}
+  .mail:hover{border-color:var(--lime)}
+  .contact .btns{margin-top:28px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--muted)}
 
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
-  .reveal.on{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bars span{animation:none}}
-
-  @media (max-width:900px){
-    nav ul{display:none}
-    .hero,.feature,.sobre,.contato{grid-template-columns:1fr}
-    .hero{padding-top:50px}
-    .servicos,.cases{grid-template-columns:1fr}
-    .sec-head{flex-direction:column;align-items:start}
-    .outros a{grid-template-columns:1fr;gap:4px}
-    .feature .shot{padding:20px 0 0 20px;min-height:220px}
-    .contato{padding:32px}
+  @media (max-width:980px){
+    .flow{grid-template-columns:1fr}
+    .stage + .stage{border-left:0;border-top:1px solid var(--line)}
+    .stage + .stage::before{left:30px;top:-7px;transform:rotate(135deg)}
+    .stage ul{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  }
+  @media (max-width:820px){
+    .wrap{padding-left:20px;padding-right:20px}
+    .nav ul{display:none}
+    .hero{padding-top:36px}
+    .trace .pt text{font-size:34px}
+    .trace .pt circle{r:10}
+    .trace .pt text.s{display:none}
+    .hub-head,.hub-body{grid-template-columns:1fr;gap:32px;padding:30px 22px}
+    .feature,.about{grid-template-columns:1fr;gap:28px}
+    .row{grid-template-columns:1fr;gap:12px}
+    .row .links{flex-direction:row;align-items:center;gap:18px}
+    .more ul{columns:1}
+    .sec{padding-top:96px}
+    .contact{padding-top:96px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .trace .path{animation:none;stroke-dashoffset:0}
+    .trace .area,.trace .pt{animation:none;opacity:1}
   }
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="#">Gabriel Veloso</a>
+<header class="wrap">
+  <nav class="nav" aria-label="Principal">
+    <a class="me" href="#">Gabriel Veloso</a>
     <ul>
-      <li><a href="#trabalho">O que faço</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
-  </div>
-</nav>
+  </nav>
 
-<header class="wrap hero">
-  <div>
-    <span class="eyebrow">Análise de dados e BI · Brasília</span>
-    <h1>Dados espalhados viram <em>decisão</em> quando alguém organiza.</h1>
-    <p>Sou analista de BI em uma agência digital. Monto painéis, relatórios recorrentes e automações de coleta para clientes institucionais, com Power BI, Looker Studio, Python e SQL.</p>
-    <div class="actions">
-      <a class="btn solid" href="#projetos">Ver projetos</a>
-      <a class="btn" href="https://www.linkedin.com/in/gabriel-veloso-m/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        LinkedIn</a>
-      <a class="btn" href="https://github.com/gabrielvelosomatutino" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        GitHub</a>
+  <div class="hero">
+    <h1>Eu cuido do caminho do dado até a decisão.</h1>
+    <div class="hero-foot">
+      <p><strong>Analista de dados e BI em Brasília.</strong> Construo painéis, relatórios e as automações que mantêm tudo atualizado sozinho, para uma agência digital que atende órgãos públicos.</p>
+      <div class="btns">
+        <a class="btn go" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabriel-veloso-m/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn</a>
+        <a class="btn" href="https://github.com/gabrielvelosomatutino" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub</a>
+      </div>
     </div>
   </div>
-  <aside class="card-id" aria-label="Resumo">
-    <div class="bars" aria-hidden="true">
-      <span style="height:38%;animation-delay:.05s"></span><span style="height:55%;animation-delay:.1s"></span><span style="height:47%;animation-delay:.15s"></span><span style="height:70%;animation-delay:.2s"></span><span style="height:62%;animation-delay:.25s"></span><span style="height:84%;animation-delay:.3s"></span><span style="height:76%;animation-delay:.35s"></span><span style="height:100%;animation-delay:.4s"></span>
-    </div>
-    <div class="row"><span class="k">Foco</span><span class="v">Painéis e relatórios de desempenho digital</span></div>
-    <div class="row"><span class="k">Automação</span><span class="v">Make, n8n, APIs e Python</span></div>
-    <div class="row"><span class="k">Formação</span><span class="v">Pós em Análise de Dados<br>MBA em Projetos Ágeis</span></div>
-  </aside>
+
+  <div class="trace" aria-hidden="true">
+    <svg viewBox="0 0 1100 230" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B6F24A" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#B6F24A" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="grid"><line x1="0" y1="200" x2="1100" y2="200"/><line x1="0" y1="130" x2="1100" y2="130" stroke-dasharray="3 6"/><line x1="0" y1="60" x2="1100" y2="60" stroke-dasharray="3 6"/></g>
+      <path class="area" d="M0,190 L60,184 L110,188 L160,176 L210,180 L260,166 L310,171 L360,150 L410,158 L460,140 L510,146 L560,120 L610,128 L660,104 L710,112 L760,86 L810,92 L860,64 L910,72 L960,46 L1010,52 L1060,28 L1100,22 L1100,200 L0,200 Z"/>
+      <path class="path" d="M0,190 L60,184 L110,188 L160,176 L210,180 L260,166 L310,171 L360,150 L410,158 L460,140 L510,146 L560,120 L610,128 L660,104 L710,112 L760,86 L810,92 L860,64 L910,72 L960,46 L1010,52 L1060,28 L1100,22"/>
+      <g class="pt" style="animation-delay:.6s"><circle cx="160" cy="176" r="7"/><text x="160" y="150" text-anchor="middle">coleta</text><text class="s" x="160" y="222" text-anchor="middle">APIs e raspagem</text></g>
+      <g class="pt" style="animation-delay:1.05s"><circle cx="460" cy="140" r="7"/><text x="460" y="114" text-anchor="middle">tratamento</text><text class="s" x="460" y="222" text-anchor="middle">Python e SQL</text></g>
+      <g class="pt" style="animation-delay:1.5s"><circle cx="760" cy="86" r="7"/><text x="760" y="60" text-anchor="middle">painel</text><text class="s" x="760" y="222" text-anchor="middle">Power BI e Looker Studio</text></g>
+      <g class="pt" style="animation-delay:1.95s"><circle cx="1060" cy="28" r="7"/><text x="1040" y="10" text-anchor="end">decisão</text><text class="s" x="1060" y="222" text-anchor="end">quem lê, age</text></g>
+    </svg>
+  </div>
 </header>
 
-<section id="trabalho" class="wrap">
-  <div class="sec-head reveal">
-    <h2 class="serif">O que eu faço</h2>
-    <p>Meu trabalho vai da coleta ao relatório final. Gosto especialmente da parte de tirar tarefas repetitivas das mãos de quem analisa.</p>
-  </div>
-  <div class="servicos">
-    <div class="serv reveal">
-      <span class="n">01</span>
-      <h3>Painéis e relatórios</h3>
-      <p>Relatórios mensais e painéis de redes sociais, e-mail marketing, sites e faturamento, pensados para quem vai ler e não só para quem montou.</p>
-      <div class="tools">Power BI · Looker Studio · Canva</div>
-    </div>
-    <div class="serv reveal">
-      <span class="n">02</span>
-      <h3>Automação de dados</h3>
-      <p>Coletas agendadas, integração entre plataformas e monitoramento de notícias e menções, para que o dado chegue pronto e no horário.</p>
-      <div class="tools">Make · n8n · APIs · Python</div>
-    </div>
-    <div class="serv reveal">
-      <span class="n">03</span>
-      <h3>Análise e modelos</h3>
-      <p>Exploração de dados, consultas em SQL e modelos de machine learning para classificar, prever e encontrar padrões.</p>
-      <div class="tools">Python · SQL · scikit-learn</div>
-    </div>
-  </div>
-</section>
+<main>
+<section id="projetos" class="wrap sec">
+  <h2 class="sec-title">Projetos</h2>
+  <p class="sec-intro">O projeto principal é a plataforma que construímos na agência. Os outros usam dados públicos ou simulados, porque dado de cliente não sai de lá.</p>
 
-<section id="projetos" class="wrap">
-  <div class="sec-head reveal">
-    <h2 class="serif">Projetos</h2>
-    <p>Dados de clientes não podem sair da agência, então os projetos aqui usam dados públicos ou simulados que reproduzem problemas reais.</p>
-  </div>
-
-  <article class="feature reveal">
-    <div class="shot"><img src="painel-redes-sociais.jpg" alt="Painel com alcance mensal por rede, engajamento por formato e indicadores principais" loading="lazy"></div>
-    <div class="txt">
-      <span class="tag">Projeto novo · dados simulados</span>
-      <h3>Desempenho em redes sociais de uma instituição pública</h3>
-      <div class="psr">
-        <div><b>Problema</b><p>Todo mês a mesma pergunta: onde está o alcance, o que gera conversa e o que vale repetir. E cada rede mede de um jeito.</p></div>
-        <div><b>Solução</b><p>Base única com Instagram, Facebook e LinkedIn, gerada em Python, e um painel interativo com filtros por rede e período.</p></div>
-        <div><b>Achado</b><p>Reels levam o conteúdo mais longe, mas o carrossel teve mais de três vezes os salvamentos. Bastidores engajam quase o dobro de posts institucionais.</p></div>
+  <article class="hub" aria-labelledby="hub-t">
+    <div class="hub-head">
+      <div>
+        <span class="tag">Projeto que liderei na agência</span>
+        <h3 id="hub-t">Muganga Hub</h3>
+        <p class="lead">A plataforma de inteligência da agência: dados das redes, notícias e relatórios num lugar só, atualizando sozinha.</p>
       </div>
-      <div class="actions">
-        <a class="btn solid" href="https://gabrielvelosomatutino.github.io/painel-redes-sociais/">Abrir painel</a>
+      <div class="prob">
+        <h4>O problema</h4>
+        <p>As métricas das redes moravam em planilhas. As notícias chegavam por um robô no Telegram e alguém repassava no WhatsApp à mão. Cada cliente precisava ver só os próprios dados, e conferir os relatórios antes da entrega era trabalho manual.</p>
+        <h4>O resultado</h4>
+        <p>A coleta roda duas vezes por dia sem ninguém encostar, cada cliente tem o próprio portal e a equipe abre o dia com os números e a pauta prontos.</p>
+      </div>
+    </div>
+
+    <div class="flow" role="list" aria-label="Como os dados passam pelo hub">
+      <div class="stage" role="listitem">
+        <h5>Fontes</h5>
+        <ul>
+          <li><b>5 redes sociais</b><span>Instagram, Facebook, LinkedIn, TikTok e YouTube via API da Reportei</span></li>
+          <li><b>Notícias</b><span>Google News por palavra-chave de cada cliente</span></li>
+          <li><b>Projetos de lei</b><span>APIs da Câmara e do Senado</span></li>
+        </ul>
+      </div>
+      <div class="stage" role="listitem">
+        <h5>Coleta</h5>
+        <ul>
+          <li class="hot"><b>Funções agendadas</b><span>Rodam de manhã e à tarde, com nova tentativa quando a API limita</span></li>
+          <li><b>Histórico diário</b><span>Métricas, posts e stories</span></li>
+        </ul>
+      </div>
+      <div class="stage" role="listitem">
+        <h5>Banco</h5>
+        <ul>
+          <li class="hot"><b>Postgres</b><span>Um modelo único para todos os clientes, com acesso isolado</span></li>
+        </ul>
+      </div>
+      <div class="stage" role="listitem">
+        <h5>Inteligência</h5>
+        <ul>
+          <li><b>Relevância e sentimento</b><span>IA pontua cada notícia e sugere post</span></li>
+          <li><b>Temas em alta</b><span>Agrupados a partir das notícias reais</span></li>
+          <li><b>Revisão de relatórios</b><span>Confere números e linguagem antes da entrega</span></li>
+        </ul>
+      </div>
+      <div class="stage" role="listitem">
+        <h5>Quem usa</h5>
+        <ul>
+          <li><b>Portal do cliente</b><span>Painel, pauta e chat sobre os próprios dados</span></li>
+          <li><b>Área da equipe</b><span>Demandas, calendário e mural</span></li>
+          <li class="hot"><b>Alertas no WhatsApp</b><span>Notícia negativa ou queda de seguidores</span></li>
+          <li><b>Modo TV</b><span>Painel em tela cheia para o escritório</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hub-body">
+      <div>
+        <h4>O que tem dentro</h4>
+        <ul class="did">
+          <li>Coleta diária de métricas, posts e stories das cinco redes, com histórico desde o início do ano.</li>
+          <li>Monitoramento de notícias e da tramitação de projetos de lei, com a IA separando o que importa do que é ruído.</li>
+          <li>Portal separado para cada cliente, com painel por período, pauta de notícias e temas em alta.</li>
+          <li>Alertas automáticos no WhatsApp para a equipe e para o cliente.</li>
+          <li>Revisão dos relatórios por IA antes de enviar, checando consistência dos dados e linguagem institucional.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h4>Meu papel</h4>
+        <p>Liderei o projeto do começo ao fim: defini o que construir, montei o pipeline de dados e as automações e desenvolvi as telas e os módulos. Usei IA como parceira de desenvolvimento para acelerar cada etapa.</p>
+        <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Postgres</span><span>Edge Functions</span><span>API Reportei</span><span>Gemini</span><span>Netlify</span></div>
+        <p class="note">Código privado. Nomes de clientes e telas reais ficam de fora.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <figure><img src="painel-redes-sociais.jpg" alt="Painel com indicadores, alcance mensal por rede e engajamento por formato" loading="lazy" width="1160" height="620"></figure>
+    <div>
+      <p class="k">Projeto com dados simulados</p>
+      <h3>Desempenho em redes sociais de uma instituição pública</h3>
+      <p>Toda reunião mensal faz as mesmas perguntas: onde está o alcance, o que gera conversa e o que vale repetir. Juntei Instagram, Facebook e LinkedIn numa base só e montei um painel com filtro por rede e período.</p>
+      <p>O achado que mais rende conversa: Reels levam mais longe, mas o carrossel teve mais de três vezes os salvamentos.</p>
+      <div class="btns">
+        <a class="btn go" href="https://gabrielvelosomatutino.github.io/painel-redes-sociais/">Abrir painel</a>
         <a class="btn" href="https://github.com/gabrielvelosomatutino/painel-redes-sociais" target="_blank" rel="noopener">Ver código</a>
       </div>
     </div>
   </article>
 
-  <div class="cases">
-    <article class="case reveal">
-      <div class="top"><span class="ico" style="background:var(--terra)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><span class="fonte">Automação</span></div>
-      <h3>Avaliações do Google toda segunda, sem copiar e colar</h3>
-      <p>Script que busca as avaliações de um ou mais estabelecimentos no Google Maps, filtra a semana anterior de segunda a domingo e entrega um CSV pronto para análise.</p>
-      <div class="stack"><span>Python</span><span>API Outscraper</span><span>pandas</span></div>
-      <div class="links"><a href="https://github.com/gabrielvelosomatutino/Avaliacoes-Google" target="_blank" rel="noopener">Ver código</a></div>
-    </article>
-    <article class="case reveal">
-      <div class="top"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="fonte">Dados públicos</span></div>
-      <h3>COVID-19: casos e vacinação no mesmo painel</h3>
-      <p>Tratamento das bases públicas da Universidade Johns Hopkins e de Oxford, com médias móveis de 7 dias, e um painel no Looker Studio para comparar a evolução dos casos com o avanço da vacinação.</p>
-      <div class="stack"><span>Python</span><span>Looker Studio</span><span>Dados abertos</span></div>
-      <div class="links"><a href="https://lookerstudio.google.com/reporting/c4dfd97e-89fc-4b36-ab1c-87527e9d58e6" target="_blank" rel="noopener">Abrir painel</a><a href="https://github.com/gabrielvelosomatutino/dadoscovid" target="_blank" rel="noopener">Ver código</a></div>
-    </article>
-    <article class="case reveal">
-      <div class="top"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="fonte">Storytelling</span></div>
-      <h3>Engajamento numa plataforma de delivery</h3>
-      <p>Base sintética de pedidos para entender jornada de uso, ticket médio, tempo de entrega, satisfação e o efeito das campanhas de marketing, contada como uma história com dados.</p>
-      <div class="stack"><span>Python</span><span>Plotly</span><span>Dados simulados</span></div>
-      <div class="links"><a href="https://github.com/gabrielvelosomatutino/analise_e_engajamento_delivery" target="_blank" rel="noopener">Ver código</a></div>
-    </article>
+  <div class="row">
+    <div><h3>Avaliações do Google toda segunda</h3><p class="k">Automação em Python</p></div>
+    <p>Script que busca as avaliações de um ou mais estabelecimentos no Google Maps, separa a semana anterior de segunda a domingo e entrega um CSV pronto para análise. Acaba com o copiar e colar semanal.</p>
+    <div class="links"><a class="lnk" href="https://github.com/gabrielvelosomatutino/Avaliacoes-Google" target="_blank" rel="noopener">Ver código</a></div>
+  </div>
+  <div class="row">
+    <div><h3>COVID-19 com dados públicos</h3><p class="k">Python e Looker Studio</p></div>
+    <p>Bases da Universidade Johns Hopkins e de Oxford tratadas em Python, com médias móveis de sete dias, num painel que compara a evolução dos casos com o avanço da vacinação.</p>
+    <div class="links"><a class="lnk" href="https://lookerstudio.google.com/reporting/c4dfd97e-89fc-4b36-ab1c-87527e9d58e6" target="_blank" rel="noopener">Abrir painel</a><a class="lnk" href="https://github.com/gabrielvelosomatutino/dadoscovid" target="_blank" rel="noopener">Ver código</a></div>
+  </div>
+  <div class="row">
+    <div><h3>Engajamento num app de delivery</h3><p class="k">Storytelling com dados</p></div>
+    <p>Base sintética de pedidos para entender jornada de uso, ticket médio, tempo de entrega, satisfação e o efeito das campanhas, contada como uma história e não como uma pilha de gráficos.</p>
+    <div class="links"><a class="lnk" href="https://github.com/gabrielvelosomatutino/analise_e_engajamento_delivery" target="_blank" rel="noopener">Ver código</a></div>
   </div>
 
-  <div class="outros reveal">
-    <a href="https://github.com/gabrielvelosomatutino/EDASQL" target="_blank" rel="noopener"><span class="t">Crédito com SQL</span><span class="d">Exploração de uma base de clientes de banco com consultas no AWS Athena sobre dados no S3</span><span class="s">SQL · AWS</span></a>
-    <a href="https://github.com/gabrielvelosomatutino/analise-telefone-clientes" target="_blank" rel="noopener"><span class="t">Perfil de clientes</span><span class="d">Distribuição de clientes por DDD e faixa etária, da preparação ao storytelling</span><span class="s">Python</span></a>
-    <a href="https://github.com/gabrielvelosomatutino/analisedadoslogi" target="_blank" rel="noopener"><span class="t">Entregas no Distrito Federal</span><span class="d">Padrões de entrega por região do DF</span><span class="s">Python · EDA</span></a>
-    <a href="https://github.com/gabrielvelosomatutino/ProjetoML" target="_blank" rel="noopener"><span class="t">Previsão de vendas</span><span class="d">Árvore de decisão para prever valor e segmento de venda</span><span class="s">Machine learning</span></a>
-    <a href="https://github.com/gabrielvelosomatutino/ML-padronizador-BI" target="_blank" rel="noopener"><span class="t">Dados prontos para o Power BI</span><span class="d">Padronização de variáveis com scikit-learn antes de levar ao painel</span><span class="s">Python · Power BI</span></a>
-    <a href="https://github.com/gabrielvelosomatutino/WebScrappingGithub" target="_blank" rel="noopener"><span class="t">Tendências do GitHub</span><span class="d">Raspagem dos repositórios, devs e linguagens em alta</span><span class="s">Web scraping</span></a>
-    <a href="https://github.com/gabrielvelosomatutino/chatbot_whatsapp" target="_blank" rel="noopener"><span class="t">Chatbot para WhatsApp</span><span class="d">Estrutura base de atendimento automatizado</span><span class="s">JavaScript</span></a>
+  <div class="more">
+    <h4>Mais no GitHub</h4>
+    <ul>
+      <li><a href="https://github.com/gabrielvelosomatutino/EDASQL" target="_blank" rel="noopener"><b>Crédito com SQL</b><span>Consultas no AWS Athena sobre uma base de clientes de banco</span></a></li>
+      <li><a href="https://github.com/gabrielvelosomatutino/analise-telefone-clientes" target="_blank" rel="noopener"><b>Perfil de clientes</b><span>Distribuição por DDD e faixa etária</span></a></li>
+      <li><a href="https://github.com/gabrielvelosomatutino/analisedadoslogi" target="_blank" rel="noopener"><b>Entregas no Distrito Federal</b><span>Padrões de entrega por região do DF</span></a></li>
+      <li><a href="https://github.com/gabrielvelosomatutino/ProjetoML" target="_blank" rel="noopener"><b>Previsão de vendas</b><span>Árvore de decisão para valor e segmento</span></a></li>
+      <li><a href="https://github.com/gabrielvelosomatutino/ML-padronizador-BI" target="_blank" rel="noopener"><b>Dados prontos para o Power BI</b><span>Padronização com scikit-learn</span></a></li>
+      <li><a href="https://github.com/gabrielvelosomatutino/WebScrappingGithub" target="_blank" rel="noopener"><b>Tendências do GitHub</b><span>Raspagem de repositórios e linguagens em alta</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section id="sobre" class="wrap">
-  <div class="sobre">
-    <div class="reveal">
-      <div class="sec-head" style="margin-bottom:22px"><h2 class="serif">Sobre</h2></div>
-      <p>Vim das Ciências Naturais, onde aprendi a fazer pergunta antes de olhar para o número. Depois fui para a análise de dados e hoje trabalho com BI numa agência digital, atendendo clientes institucionais de grande porte.</p>
-      <p>No dia a dia cuido de relatórios recorrentes de redes sociais e e-mail marketing, tratamento de bases grandes e automações que coletam e organizam dados sozinhas. Também coordeno um analista júnior e um estagiário.</p>
-      <div class="ferr">
-        <span>Power BI</span><span>Looker Studio</span><span>Python</span><span>SQL</span><span>pandas</span><span>scikit-learn</span><span>Make</span><span>n8n</span><span>AWS Athena</span><span>JavaScript</span><span>Git</span>
-      </div>
-    </div>
-    <div class="reveal">
-      <ul class="timeline" style="margin-top:8px">
-        <li><div class="q">Hoje</div><div class="t">Analista de BI em agência digital</div><div class="d" style="color:var(--muted);font-size:14px">Relatórios, painéis e automação para clientes institucionais</div></li>
-        <li><div class="q">MBA</div><div class="t">Gestão de Projetos Ágeis</div></li>
-        <li><div class="q">Pós-graduação</div><div class="t">Análise de Dados</div></li>
-        <li><div class="q">Graduação</div><div class="t">Ciências Naturais</div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="contato" class="wrap">
-  <div class="contato reveal">
+<section id="sobre" class="wrap sec">
+  <h2 class="sec-title">Sobre</h2>
+  <div class="about">
     <div>
-      <h2>Vamos conversar sobre dados?</h2>
-      <p>Aberto a projetos, trocas e oportunidades em análise de dados e BI.</p>
+      <p>Vim das Ciências Naturais, onde aprendi a fazer a pergunta antes de olhar o número. Depois fui para a análise de dados e hoje trabalho com BI numa agência digital, atendendo órgãos públicos de grande porte.</p>
+      <p>No dia a dia cuido dos relatórios de redes sociais e e-mail marketing, do tratamento de bases grandes e das automações que coletam e organizam os dados sozinhas. Também coordeno um analista júnior e um estagiário.</p>
+      <h4 style="margin-top:30px">Ferramentas que uso</h4>
+      <div class="tools"><span>Power BI</span><span>Looker Studio</span><span>Python</span><span>SQL</span><span>pandas</span><span>scikit-learn</span><span>Make</span><span>n8n</span><span>Supabase</span><span>Next.js</span><span>AWS Athena</span><span>Git</span></div>
     </div>
-    <div class="lista">
-      <a href="https://www.linkedin.com/in/gabriel-veloso-m/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-      <a href="mailto:velosogabriel5@gmail.com">velosogabriel5@gmail.com <span>↗</span></a>
-      <a href="https://github.com/gabrielvelosomatutino" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    <div>
+      <h4>Trajetória</h4>
+      <ol class="tl">
+        <li><div class="w">Hoje</div><div class="t">Analista de BI em agência digital</div></li>
+        <li><div class="w">MBA</div><div class="t">Gestão de Projetos Ágeis</div></li>
+        <li><div class="w">Pós-graduação</div><div class="t">Análise de Dados</div></li>
+        <li><div class="w">Graduação</div><div class="t">Ciências Naturais</div></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<footer>Gabriel Veloso · Brasília, DF</footer>
+<section id="contato" class="wrap contact">
+  <h2>Tem um dado espalhado precisando virar painel?</h2>
+  <a class="mail" href="mailto:velosogabriel5@gmail.com">velosogabriel5@gmail.com</a>
+  <div class="btns">
+    <a class="btn" href="https://www.linkedin.com/in/gabriel-veloso-m/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/gabrielvelosomatutino" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
 
-<script>
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
+<footer class="wrap">Gabriel Veloso, Brasília</footer>
 </body>
 </html>
